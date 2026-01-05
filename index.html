@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>noTube 仿製版 - YouTube MP3 / MP4 轉換器</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-gradient: linear-gradient(90deg, #ff4e50, #f9d423);
+            --bg-color: #1a1a1a;
+            --card-bg: #2d2d2d;
+            --text-color: #ffffff;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 800px;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .logo {
+            font-size: 3rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+            display: inline-block;
+        }
+
+        .logo span {
+            color: #ff4e50;
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            color: #ccc;
+            margin-bottom: 40px;
+        }
+
+        .converter-box {
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .input-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        input[type="text"] {
+            flex: 2;
+            padding: 15px;
+            border: none;
+            border-radius: 5px;
+            font-size: 1rem;
+            min-width: 250px;
+        }
+
+        select {
+            flex: 0.5;
+            padding: 15px;
+            border: none;
+            border-radius: 5px;
+            background: #444;
+            color: white;
+            font-size: 1rem;
+            cursor: pointer;
+        }
+
+        .btn-convert {
+            flex: 0.5;
+            background: var(--primary-gradient);
+            border: none;
+            color: white;
+            font-weight: bold;
+            padding: 15px 30px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: transform 0.2s;
+            min-width: 120px;
+        }
+
+        .btn-convert:hover {
+            transform: scale(1.05);
+        }
+
+        .features {
+            margin-top: 50px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .feature-item {
+            padding: 20px;
+        }
+
+        .feature-item i {
+            font-size: 2rem;
+            color: #f9d423;
+            margin-bottom: 15px;
+        }
+
+        footer {
+            margin-top: 50px;
+            color: #777;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="logo">no<span>Tube</span></div>
+        <p class="subtitle">免費、快速且無限制的 YouTube 影片轉換器</p>
+
+        <div class="converter-box">
+            <div class="input-group">
+                <input type="text" id="url-input" placeholder="請貼上 YouTube 或 TikTok 連結...">
+                <select id="format-select">
+                    <option value="mp3">MP3</option>
+                    <option value="mp3-320">MP3 (320kbps)</option>
+                    <option value="mp4">MP4 (HD)</option>
+                    <option value="mp4-4k">MP4 (4K)</option>
+                </select>
+                <button class="btn-convert" onclick="startConversion()">轉換</button>
+            </div>
+        </div>
+
+        <div class="features">
+            <div class="feature-item">
+                <i class="fas fa-bolt"></i>
+                <h3>快速轉換</h3>
+                <p>無需等待，數秒內即可完成檔案處理。</p>
+            </div>
+            <div class="feature-item">
+                <i class="fas fa-infinity"></i>
+                <h3>無限制</h3>
+                <p>完全免費使用，沒有下載次數限制。</p>
+            </div>
+            <div class="feature-item">
+                <i class="fas fa-shield-halved"></i>
+                <h3>安全可靠</h3>
+                <p>我們保護您的隱私，不儲存任何個人資訊。</p>
+            </div>
+        </div>
+
+        <footer>
+            &copy; 2024 noTube Clone - 僅供前端介面參考
+        </footer>
+    </div>
+
+    <script>
+        function startConversion() {
+            const url = document.getElementById('url-input').value;
+            if (!url) {
+                alert('請輸入有效的連結！');
+                return;
+            }
+            alert('正在準備轉換：' + url + '\n(這只是一個前端展示頁面，沒有後端處理功能)');
+        }
+    </script>
+
+</body>
+</html>
